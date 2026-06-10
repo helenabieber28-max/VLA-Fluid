@@ -1,0 +1,15 @@
+seed: 42
+dt: 0.05
+max_steps: 120
+cup_capacity_ml: 250.0
+target_fill_range: [0.55, 0.85]
+pour_start_angle_deg: 22.0
+max_tilt_angle_deg: 82.0
+max_angular_velocity_deg_s: 70.0
+spill_slosh_margin: 0.22
+success_tolerance: 0.05
+flow_gain: 0.95
+slosh_gain: 0.55
+flow_slosh_gain: 0.18
+slosh_damping: 1.8
+deformation_gain: 0.08

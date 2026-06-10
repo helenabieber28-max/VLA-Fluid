@@ -1,0 +1,30 @@
+cloud:
+  provider: generic
+  gpu_type: NVIDIA H200 SXM
+  num_gpus: 4
+  cuda_driver_target: "12.8"
+  purpose:
+    - Genesis 3D headless simulation and rendering
+    - parallel demonstration collection
+    - OpenVLA-7B LoRA fine-tuning
+
+environment:
+  conda_env: vla-fluid
+  python: "3.10"
+  torch: "2.8.0+cu128"
+  torchvision: "0.23.0+cu128"
+  torchaudio: "2.8.0+cu128"
+  genesis_world: "1.1.0"
+  transformers: "4.40.1"
+  tokenizers: "0.19.1"
+  timm: "0.9.10"
+
+collection:
+  script: scripts/cloud_h200_collect.sh
+  default_num_demos: 1
+  gpus: [0, 1, 2, 3]
+  output_root: data/genesis_3d_demos_h200
+  robot_template_status: primitive fast prototype
+  production_robot_assets:
+    franka_panda: genesis/assets/xml/franka_sim/franka_panda_0.xml
+    ur5e: genesis/assets/xml/universal_robots_ur5e/ur5e.xml

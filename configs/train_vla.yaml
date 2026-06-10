@@ -1,0 +1,11 @@
+seed: 42
+dataset_episodes: 1800
+eval_episodes: 300
+epochs: 35
+batch_size: 256
+learning_rate: 0.0008
+weight_decay: 0.00001
+hidden_dim: 128
+num_layers: 3
+train_split: 0.9
+output_dir: outputs/overnight_vla_fluid

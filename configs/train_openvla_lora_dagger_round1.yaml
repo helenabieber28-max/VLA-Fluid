@@ -1,0 +1,36 @@
+model_path: checkpoints/openvla-7b
+dataset_root: data/genesis_3d_demos_h200_dagger_round1
+manifest: dagger_manifest.jsonl
+output_dir: outputs/openvla_lora_fluid_dagger_round1
+seed: 42
+max_samples: null
+train_split: 0.9
+split_mode: timestep
+episode_holdout_ratio: 0.1
+batch_size: 1
+grad_accum_steps: 8
+epochs: 1
+max_steps: 60
+learning_rate: 0.0002
+weight_decay: 0.0
+warmup_ratio: 0.03
+max_grad_norm: 1.0
+num_workers: 2
+log_every: 10
+eval_every: 20
+save_every: 60
+max_eval_batches: 16
+lora_rank: 8
+lora_alpha: 16.0
+lora_dropout: 0.05
+lora_targets:
+  - q_proj
+  - v_proj
+max_length: 128
+action_key: normalized_angular_velocity
+prompt_template: "In: What action should the robot take to {instruction}?\nOut:"
+torch_dtype: bfloat16
+gradient_checkpointing: false
+action_token_only_loss: true
+
+init_adapter_path: outputs/openvla_lora_fluid_episode_holdout/checkpoint_step_000300/manual_lora_adapter.pt

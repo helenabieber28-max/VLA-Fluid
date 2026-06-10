@@ -1,0 +1,17 @@
+genesis-world
+transformers==4.40.1
+accelerate
+peft
+datasets
+wandb
+ray[default]
+numpy
+scipy
+trimesh
+matplotlib
+imageio
+pyyaml
+h5py
+opencv-python
+timm==0.9.10
+tokenizers==0.19.1
